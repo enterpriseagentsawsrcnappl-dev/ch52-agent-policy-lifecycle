@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     model_provider: str = "offline"          # "offline" or "bedrock" (explanations only)
     bedrock_model_id: str = "anthropic.claude-3-5-haiku-20241022-v1:0"
     aws_region: str = "us-east-1"
-    rollback_budget_s: float = 300.0         # PRD: rollback restores the previous version in under 5 minutes
+    rollback_budget_s: float = 300.0         # rollback restores the previous version in under 5 minutes
 
 
 @lru_cache

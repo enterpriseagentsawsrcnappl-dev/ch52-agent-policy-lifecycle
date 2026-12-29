@@ -1,7 +1,7 @@
 """HTTP API for the policy lifecycle service. Swagger UI at /docs, OpenAPI at /openapi.json.
 
 Callers identify themselves with the X-Principal header set by the gateway; roles decide access.
-Publishing needs a reviewer who did not write the version. PRD: PRD-CH52-AGENT-POLICY-LIFECYCLE.
+Publishing needs a reviewer who did not write the version.
 """
 
 from __future__ import annotations
@@ -40,8 +40,7 @@ app = FastAPI(
     title="Agent Policy Lifecycle Service (ch52)",
     version="0.1.0",
     description="Versioned policy text with tests, a second-reviewer publish step, one-step rollback, full history, "
-                "a plain-language explanation of each change, and a default-deny evaluation. Synthetic policies only. "
-                "PRD: PRD-CH52-AGENT-POLICY-LIFECYCLE.",
+                "a plain-language explanation of each change, and a default-deny evaluation. Synthetic policies only.",
     lifespan=lifespan,
 )
 

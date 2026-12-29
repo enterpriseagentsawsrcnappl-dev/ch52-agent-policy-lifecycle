@@ -5,7 +5,48 @@ policy author submits a version, a different reviewer approves it, and it is pub
 Rollback restores the previous version in one step, the full history is kept, and an explainer agent describes
 each change in plain language. The explainer cannot publish. Policies here are synthetic.
 
-PRD: [PRD-CH52-AGENT-POLICY-LIFECYCLE](../../PRDs/PRD-CH52-AGENT-POLICY-LIFECYCLE.md)
+## Architecture and flow diagrams
+
+Full versions with notes are in [`docs/`](docs/): [architecture](docs/architecture.md), [request flow](docs/request-flow.md), [agentic flow](docs/agentic-flow.md), and [MCP and tool invocations](docs/mcp-agent-invocations.md).
+
+```mermaid
+flowchart LR
+  GW["Gateway"] --> API["FastAPI routes"]
+  API --> TOOLS["Rules, tests, lifecycle"]
+  API --> AGENT["PolicyExplainerAgent (read only)"]
+  AGENT --> TOOLS
+  AGENT --> LLM["Explainer (offline or Bedrock)"]
+  TOOLS --> STORE["Store (memory or PostgreSQL)"]
+```
+
+```mermaid
+sequenceDiagram
+  participant C as "Client"
+  participant API as "FastAPI"
+  participant AG as "PolicyExplainerAgent"
+  C->>API: POST /v1/policies/{name}/explain
+  API->>AG: explain(name, proposed_text)
+  AG-->>API: added, removed, plain-language text
+  API-->>C: 200 ExplainOut
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> ParseProposed
+  ParseProposed --> ReadCurrent: parsed
+  ParseProposed --> Stopped: syntax error
+  ReadCurrent --> DiffRules
+  DiffRules --> Explain
+  Explain --> [*]
+```
+
+```mermaid
+sequenceDiagram
+  participant H as "MCP host"
+  participant MS as "MCP server"
+  H->>MS: policy.publish(principal_id, name, version)
+  MS-->>H: published, or refused (reviewer must differ from author)
+```
 
 ## Architecture
 

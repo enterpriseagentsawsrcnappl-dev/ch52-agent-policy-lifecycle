@@ -1,4 +1,4 @@
-"""PRD-CH52 acceptance criteria that run offline on synthetic policies."""
+"""Acceptance criteria for ch52 that run offline on synthetic policies."""
 
 import time
 
